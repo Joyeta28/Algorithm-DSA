@@ -1,0 +1,53 @@
+// Online C++ compiler to run C++ program online
+#include <bits/stdc++.h>
+using namespace std;
+
+vector<int> sieve(int limit){
+    vector<bool>primes(limit+1,true);
+    vector<int>p;
+    primes[0]=false;
+    primes[1]=false;
+    for(int i=2;i*i<=limit;i++){
+        if(primes[i]==true){
+            for(int j=i*i;j<=limit;j+=i){
+                primes[j]=false;
+            }
+        }
+    }
+    
+    for(int i=2;i<=limit;i++){
+        if(primes[i]==true) p.push_back(i);
+    }
+    return p;
+}
+
+void segment_sieve(int l,int r){
+    vector<int>prime = sieve(sqrt(r)+1);
+    vector<bool>isPrime(r-l+1,true);
+    if(l==1) isPrime[0]=false;
+    for(auto p:prime){
+        long long sm = max(1LL*p*p,((l+p-1)/p)*1LL*p);
+        for(long long i=sm;i<=r;i+=p){
+            isPrime[i-l] = false;
+        }
+    }
+    for(int i=l;i<=r;i++){
+        if(isPrime[i-l]==true){
+            cout<<i<<endl;
+        }
+    }
+}
+
+int main() {
+    int t;
+    cin>>t;
+    while(t--){
+        int l,r;
+        cin>>l>>r;
+        segment_sieve(l,r);
+        cout<<endl;
+    }
+    
+    
+    return 0;
+}
