@@ -1,47 +1,67 @@
-class Solution {
+#include <bits/stdc++.h>
+using namespace std;
 
-public:
-    vector<vector<string>>ans;
-    bool is_safe(vector<string>& board,int row,int col,int n){
-        for(int i=0;i<col;i++){
-            if(board[row][i] == 'Q'){
-                return false;
-            }
-        }
-        for(int i=row,j=col;i>=0 && j>=0;i--,j--){
-            if(board[i][j] == 'Q'){
-                return false;
-            }
-        }
-        for(int i=row,j=col;i<n && j>=0;i++,j--){
-            if(board[i][j] == 'Q'){
-                return false;
-            }
-        }
+bool is_safe(vector<string>& board, int row, int col, int n) {
+
+    // check left row
+    for(int i = 0; i < col; i++) {
+        if(board[row][i] == 'Q')
+            return false;
+    }
+
+    // upper-left diagonal
+    for(int i = row, j = col; i >= 0 && j >= 0; i--, j--) {
+        if(board[i][j] == 'Q')
+            return false;
+    }
+
+    // lower-left diagonal
+    for(int i = row, j = col; i < n && j >= 0; i++, j--) {
+        if(board[i][j] == 'Q')
+            return false;
+    }
+
+    return true;
+}
+
+bool solve(vector<string>& board, int col, int n) {
+
+    if(col == n)
         return true;
-    }
-public:
-    void solve(vector<string>& board,int col,int n){
-        if(col>=n){
-            ans.push_back(board);
-            return;
-        }
 
-        for(int i=0;i<n;i++){
-            if(is_safe(board,i,col,n)){
-                board[i][col] = 'Q';
-                solve(board,col+1,n);
-                board[i][col] = '.';
-            
+    for(int row = 0; row < n; row++) {
+
+        if(is_safe(board, row, col, n)) {
+
+            board[row][col] = 'Q';
+
+            if(solve(board, col + 1, n))
+                return true;
+
+            board[row][col] = '.';
         }
     }
-    
+
+    return false;
+}
+
+int main() {
+
+    int n;
+    cin >> n;
+
+    vector<string> board(n, string(n, '.'));
+
+    if(solve(board, 0, n)) {
+
+        cout << "One Valid Solution:\n";
+
+        for(string row : board)
+            cout << row << "\n";
+
+    } else {
+        cout << "No solution exists\n";
     }
-public:
-    vector<vector<string>> solveNQueens(int n) {
-        vector<string> board(n, string(n, '.'));
-        
-        solve(board,0,n);
-        return ans;
-    }
-};
+
+    return 0;
+}
