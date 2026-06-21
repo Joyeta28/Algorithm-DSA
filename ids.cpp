@@ -1,7 +1,7 @@
 #include<bits/stdc++.h>
 using namespace std;
 
-bool dls(int src,int goal,int depth, vector<vector<int>>&adj, vector<int>&vis){
+bool dls(int src,int goal,int depth, vector<vector<int>>&adj, vector<int>&vis, vector<int>&par){
     vis[src] = 1;
 
     if(src == goal) {
@@ -14,7 +14,8 @@ bool dls(int src,int goal,int depth, vector<vector<int>>&adj, vector<int>&vis){
 
     for(auto u:adj[src]){
         if(!vis[u]){
-            if(dls(u,goal,depth-1,adj,vis)){
+                par[u] = src;
+            if(dls(u,goal,depth-1,adj,vis,par)){
                 return true;
             }
         }
@@ -25,8 +26,22 @@ bool dls(int src,int goal,int depth, vector<vector<int>>&adj, vector<int>&vis){
 void ids(int src,int goal,int depth, vector<vector<int>>&adj,int n){
     for(int i=0;i<=depth;i++){
         vector<int>vis(n,0);
-         if(dls(0,n-1,i,adj,vis)){
-            cout<<"found in depth"<<depth<<endl;
+        vector<int>par(n,-1);
+         if(dls(0,n-1,i,adj,vis,par)){
+            cout<<"found in depth "<<i<<endl;
+             int current = n-1;
+            vector<int>path;
+            while(current!= -1){
+                path.push_back(current);
+                current = par[current];
+            }
+
+            reverse(path.begin(),path.end());
+
+            for(int i=0;i<path.size();i++){
+                cout<<path[i]+1<< " ";
+            }
+            cout<<endl;
             return;
         }
     }
